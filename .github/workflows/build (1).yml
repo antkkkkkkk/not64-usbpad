@@ -210,7 +210,6 @@ jobs:
         sed -i 's/SYS_ResetSystem(SYS_POWEROFF)/SYS_ResetSystem(SYS_POWEROFF, 0, 0)/' not64/libgui/Gui.cpp
         sed -i '254i #define min(a,b) ((a)<(b)?(a):(b))' not64/glN64_GX/RSP.cpp
         sed -i '143i #pragma GCC unroll 4' not64/glN64_GX/RSP.cpp
-        printf '#include <stdlib.h>\n#include <gctypes.h>\nstatic inline int abs(u32 x) { return __builtin_abs((int)x); }\n' >> compat.h
         printf '#pragma once\n#include <stdlib.h>\n#include <gctypes.h>\nstatic inline int abs(u32 x) { return __builtin_abs((int)x); }\n' >> compat.h
         sed -i 's/{ 21, PAD_TRIGGER_L,/{ 21, PADEX_TRIGGER_L,/; s/{ 22, PAD_TRIGGER_R,/{ 22, PADEX_TRIGGER_R,/' not64/gc_input/controller-GC.c
         sed -i 's#gc_input/controller-GC.o #gc_input/controller-GC.o gc_input/usbpad.o #' not64/Makefile.menu2_wii
