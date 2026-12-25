@@ -212,6 +212,7 @@ jobs:
         sed -i '143i #pragma GCC unroll 4' not64/glN64_GX/RSP.cpp
         printf '#pragma once\n#include <stdlib.h>\n#include <gctypes.h>\nstatic inline int abs(u32 x) { return __builtin_abs((int)x); }\n' >> compat.h
         sed -i '1i #include <math.h>\n#include <stdlib.h>\n#define abs(x) __builtin_abs((int)(x))' not64/glN64_GX/VI.cpp
+        sed -i 's/"U" (&symbol)/"i" (\&symbol)/' not64/r4300/ppc/Wrappers.h
         sed -i 's/{ 21, PAD_TRIGGER_L,/{ 21, PADEX_TRIGGER_L,/; s/{ 22, PAD_TRIGGER_R,/{ 22, PADEX_TRIGGER_R,/' not64/gc_input/controller-GC.c
         sed -i 's#gc_input/controller-GC.o #gc_input/controller-GC.o gc_input/usbpad.o #' not64/Makefile.menu2_wii
         grep -q usbpad.o not64/Makefile.menu2_wii
