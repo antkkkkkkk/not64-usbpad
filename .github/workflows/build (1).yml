@@ -244,7 +244,7 @@ jobs:
         done
         CF="-pipe -O2 -Wall -Wno-multichar -fgnu89-inline $MACH -DWII -DRELEASE -DMENU_V2 -DGLN64_GX -DUSE_EXPANSION -DPPC_DYNAREC -DUSE_RECOMP_CACHE -DFASTMEM -DNDEBUG $COMPAT"
         cd not64
-        make -f Makefile.menu2_wii \
+        make -k -f Makefile.menu2_wii \
           CC="powerpc-eabi-gcc -std=gnu17 -fpermissive $INC -L$W/ov/lib -L$OGC/lib -L$PORT/lib" \
           CXX="powerpc-eabi-g++ -fpermissive -Wno-narrowing $INC -L$W/ov/lib -L$OGC/lib -L$PORT/lib" \
           CFLAGS="$CF" CXXFLAGS="$CF -include $W/compat.h" \
